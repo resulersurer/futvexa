@@ -23,59 +23,71 @@ import { ThemeService } from '../../services/theme.service';
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
           class="nav-item"
-          title="Dashboard"
+          title="Home"
         >
-          <span class="nav-icon">📊</span>
+          <span class="nav-icon">🏠</span>
           @if (!collapsed) {
-            <span class="nav-label">Dashboard</span>
+            <span class="nav-label">Home</span>
           }
         </a>
 
         <a
-          routerLink="/leagues"
+          routerLink="/football"
           routerLinkActive="active"
           class="nav-item"
-          title="Ligler"
+          title="Football"
         >
-          <span class="nav-icon">🏆</span>
+          <span class="nav-icon">⚽</span>
           @if (!collapsed) {
-            <span class="nav-label">Ligler</span>
+            <span class="nav-label">Football</span>
           }
         </a>
 
         <a
-          routerLink="/teams"
+          routerLink="/crypto"
           routerLinkActive="active"
           class="nav-item"
-          title="Takımlar"
+          title="Crypto"
         >
-          <span class="nav-icon">🛡️</span>
+          <span class="nav-icon">🪙</span>
           @if (!collapsed) {
-            <span class="nav-label">Takımlar</span>
+            <span class="nav-label">Crypto</span>
           }
         </a>
 
         <a
-          routerLink="/players"
+          routerLink="/news"
           routerLinkActive="active"
           class="nav-item"
-          title="Futbolcular"
+          title="News"
         >
-          <span class="nav-icon">👤</span>
+          <span class="nav-icon">📰</span>
           @if (!collapsed) {
-            <span class="nav-label">Futbolcular</span>
+            <span class="nav-label">News</span>
           }
         </a>
 
         <a
-          routerLink="/compare"
+          routerLink="/community"
           routerLinkActive="active"
           class="nav-item"
-          title="Karşılaştır"
+          title="Community"
         >
-          <span class="nav-icon">⚖️</span>
+          <span class="nav-icon">👥</span>
           @if (!collapsed) {
-            <span class="nav-label">Karşılaştır</span>
+            <span class="nav-label">Community</span>
+          }
+        </a>
+
+        <a
+          routerLink="/ai"
+          routerLinkActive="active"
+          class="nav-item"
+          title="AI"
+        >
+          <span class="nav-icon">🤖</span>
+          @if (!collapsed) {
+            <span class="nav-label">AI</span>
           }
         </a>
       </nav>
