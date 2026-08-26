@@ -9,11 +9,6 @@ import { ThemeService } from '../../services/theme.service';
   template: `
     <header class="header">
       <div class="header-left">
-        <div class="logo">
-          <span class="logo-icon">⚽</span>
-          <span class="logo-text">FutVeza</span>
-        </div>
-
         <nav class="header-nav">
           <a
             routerLink="/"
@@ -76,26 +71,6 @@ import { ThemeService } from '../../services/theme.service';
     .header-left {
       display: flex;
       align-items: center;
-      gap: 32px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo-icon {
-      font-size: 28px;
-    }
-
-    .logo-text {
-      font-size: 22px;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
     .header-nav {
