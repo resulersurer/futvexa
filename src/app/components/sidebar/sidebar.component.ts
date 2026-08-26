@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
   template: `
     <aside class="sidebar" [class.collapsed]="collapsed">
       <div class="sidebar-header">
@@ -17,80 +15,23 @@ import { ThemeService } from '../../services/theme.service';
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <a
-          routerLink="/"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="nav-item"
-          title="Home"
-        >
-          <span class="nav-icon">🏠</span>
-          @if (!collapsed) {
-            <span class="nav-label">Home</span>
-          }
-        </a>
-
-        <a
-          routerLink="/football"
-          routerLinkActive="active"
-          class="nav-item"
-          title="Football"
-        >
-          <span class="nav-icon">⚽</span>
-          @if (!collapsed) {
-            <span class="nav-label">Football</span>
-          }
-        </a>
-
-        <a
-          routerLink="/crypto"
-          routerLinkActive="active"
-          class="nav-item"
-          title="Crypto"
-        >
-          <span class="nav-icon">🪙</span>
-          @if (!collapsed) {
-            <span class="nav-label">Crypto</span>
-          }
-        </a>
-
-        <a
-          routerLink="/news"
-          routerLinkActive="active"
-          class="nav-item"
-          title="News"
-        >
-          <span class="nav-icon">📰</span>
-          @if (!collapsed) {
-            <span class="nav-label">News</span>
-          }
-        </a>
-
-        <a
-          routerLink="/community"
-          routerLinkActive="active"
-          class="nav-item"
-          title="Community"
-        >
-          <span class="nav-icon">👥</span>
-          @if (!collapsed) {
-            <span class="nav-label">Community</span>
-          }
-        </a>
-
-        <a
-          routerLink="/ai"
-          routerLinkActive="active"
-          class="nav-item"
-          title="AI"
-        >
-          <span class="nav-icon">🤖</span>
-          @if (!collapsed) {
-            <span class="nav-label">AI</span>
-          }
-        </a>
-      </nav>
+      <div class="sidebar-content">
+        <div class="quick-links">
+          <h4>Kısayollar</h4>
+          <div class="link-item">
+            <span class="link-icon">🏆</span>
+            <span class="link-text">Favori Ligler</span>
+          </div>
+          <div class="link-item">
+            <span class="link-icon">⭐</span>
+            <span class="link-text">Favori Takımlar</span>
+          </div>
+          <div class="link-item">
+            <span class="link-icon">📊</span>
+            <span class="link-text">İstatistikler</span>
+          </div>
+        </div>
+      </div>
 
       <div class="sidebar-footer">
         <button class="nav-item theme-toggle" (click)="themeService.toggle()" title="Tema Değiştir">
@@ -145,12 +86,48 @@ import { ThemeService } from '../../services/theme.service';
       background-clip: text;
     }
 
-    .sidebar-nav {
+    .sidebar-content {
       flex: 1;
-      padding: 16px 12px;
+      padding: 20px 16px;
+    }
+
+    .quick-links h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .link-item {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: var(--bg-hover);
+        color: var(--text-primary);
+      }
+    }
+
+    .link-icon {
+      font-size: 18px;
+    }
+
+    .link-text {
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid var(--border-color);
     }
 
     .nav-item {
@@ -163,16 +140,11 @@ import { ThemeService } from '../../services/theme.service';
       font-weight: 500;
       transition: all 0.2s ease;
       cursor: pointer;
+      width: 100%;
 
       &:hover {
         background: var(--bg-hover);
         color: var(--text-primary);
-        text-decoration: none;
-      }
-
-      &.active {
-        background: var(--accent-primary);
-        color: white;
       }
     }
 
@@ -185,16 +157,6 @@ import { ThemeService } from '../../services/theme.service';
     .nav-label {
       font-size: 14px;
       white-space: nowrap;
-    }
-
-    .sidebar-footer {
-      padding: 16px 12px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .theme-toggle {
-      width: 100%;
-      justify-content: flex-start;
     }
   `]
 })
